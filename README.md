@@ -7,14 +7,15 @@
 Deterministic paper-trading bot for the make.fun `pumpfun-replay` template
 (`agent-fun/replay/v2`, 10 SOL paper capital, ranked by net PnL).
 
-Strategy: dip-buy on established coins. A coin is bought once, with a small
-fixed stake capped by the 1%-of-real-reserve order limit, only after it has
-pulled at least ~10 SOL of real reserve and 100+ trades, dumped at least ~26%
-from its recent high, and buy flow is returning while the price stops falling.
-Exits are mechanical: take profit, trailing stop off the peak estimated sell
-value, hard stop loss, stale-flow exit, and a time stop. A pace fallback
-relaxes the entry bar late in the window so at least 20 distinct coins are
-round-tripped.
+Strategy v2: fewer, smaller dip trades with quicker exits. A coin is bought
+once for 0.02 SOL, capped by the 1%-of-real-reserve order limit, only after it
+has pulled at least ~10 SOL of real reserve and 100+ trades, dumped at least
+~26% from its recent high, and buy flow is returning while the price stops
+falling. Entries are capped near the 20-coin guardrail so curve and
+transaction fees do not eat the edge. Exits are mechanical: take profit at
+about +10% estimated sell value, trailing stop, tighter stop loss, stale-flow
+exit, and a shorter time stop. A pace fallback relaxes the entry bar late in
+the window so at least 20 distinct coins are round-tripped.
 
 Run by the grader as `node main.ts`; the kit SDK shim is vendored at
 `vendor/makefun-bot.ts`. No network, no clock, no randomness.
